@@ -1,0 +1,9 @@
+:root {
+  --q-primary: #1e3a8a;
+  --q-secondary: #fbbf24;
+  --q-accent: #f59e0b;
+}
+body { font-family: 'Roboto', sans-serif; }
+.hero { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: #fff; padding: 60px 20px; }
+.hero h1 { font-size: 3rem; font-weight: 700; }
+.card-art { border-left: 4px solid #fbbf24; }

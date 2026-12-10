@@ -1,0 +1,22 @@
+{
+  "name": "vangogh-removals",
+  "version": "1.0.0",
+  "description": "Van Gogh Removals - London & UK",
+  "scripts": {
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "lint": "eslint --ext .js,.vue ./",
+    "test": "echo \"No tests\""
+  },
+  "dependencies": {
+    "@quasar/extras": "^1.16.0",
+    "quasar": "^2.14.0",
+    "vue": "^3.3.0",
+    "vue-router": "^4.2.0"
+  },
+  "devDependencies": {
+    "@quasar/app-vite": "^1.6.0",
+    "@vitejs/plugin-vue": "^4.0.0",
+    "vite": "^4.0.0"
+  }
+}
