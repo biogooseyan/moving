@@ -24,7 +24,7 @@
         </nav>
 
         <div class="vg-header-actions">
-          <router-link to="/contact" class="vg-header-cta">
+          <router-link to="/contact#quote" class="vg-header-cta">
             GET A QUOTE &nbsp;→
           </router-link>
           <button
@@ -58,7 +58,7 @@
           >
             {{ item.label }}
           </router-link>
-          <router-link to="/contact" class="vg-drawer-cta" @click="leftDrawer = false">
+          <router-link to="/contact#quote" class="vg-drawer-cta" @click="leftDrawer = false">
             GET A QUOTE →
           </router-link>
         </div>

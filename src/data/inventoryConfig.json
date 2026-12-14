@@ -1,0 +1,561 @@
+{
+    "meta": {
+        "luton_van_capacity_m3": 18.5,
+        "default_crew_size": 2,
+        "currency": "GBP"
+    },
+    "pricing": {
+        "currency_symbol": "£",
+        "base_hourly_2_movers": 90,
+        "min_hours_2_movers": 3,
+        "base_hourly_1_mover": 55,
+        "min_hours_1_mover": 2,
+        "extra_mover_rate": 30,
+        "extra_van_rate": 45,
+        "distance_rate_uk": 1.5,
+        "distance_free_miles": 10,
+        "eu_customs_base": 450,
+        "parking_fee": 0,
+        "packing_fragile_flat": 70,
+        "packing_fragile_volume_rate": 4,
+        "packing_full_volume_rate": 7,
+        "materials_rate_per_volume_m3": 0.9,
+        "materials_min": 35,
+        "travel_in_van_flat": 25,
+        "storage_flat": 45,
+        "extra_stop_flat": 25,
+        "hourly_max_estimate_hours": 8,
+        "range_low_pct": 0.95,
+        "range_high_pct": 1.12,
+        "hourly_rate_label": 90
+    },
+    "quick_presets": [
+        {
+            "id": "studio",
+            "label_en": "Studio / Few Items",
+            "label_uk": "Студія / Кілька речей",
+            "icon": "home",
+            "estimated_volume_m3": 8.5,
+            "recommended_movers": 2,
+            "recommended_vans": 1,
+            "items": {
+                "bed_double": 1,
+                "mattress_double": 1,
+                "chest_drawers": 1,
+                "tv_medium": 1,
+                "box_medium": 10,
+                "bag_suitcase": 3
+            }
+        },
+        {
+            "id": "1_bed",
+            "label_en": "1-Bedroom Flat",
+            "label_uk": "1-кімнатна квартира",
+            "icon": "building",
+            "estimated_volume_m3": 16.5,
+            "recommended_movers": 2,
+            "recommended_vans": 1,
+            "items": {
+                "bed_double": 1,
+                "mattress_double": 1,
+                "wardrobe_double": 1,
+                "chest_drawers": 1,
+                "sofa_2_seater": 1,
+                "coffee_table": 1,
+                "tv_stand": 1,
+                "tv_medium": 1,
+                "dining_table_small": 1,
+                "dining_chair": 2,
+                "washing_machine": 1,
+                "box_medium": 20,
+                "box_large": 5
+            }
+        },
+        {
+            "id": "2_bed",
+            "label_en": "2-Bedroom House / Flat",
+            "label_uk": "2-кімнатний будинок / квартира",
+            "icon": "home",
+            "estimated_volume_m3": 28.0,
+            "recommended_movers": 2,
+            "recommended_vans": 2,
+            "items": {
+                "bed_double": 2,
+                "mattress_double": 2,
+                "wardrobe_double": 2,
+                "chest_drawers": 2,
+                "bedside_table": 2,
+                "sofa_3_seater": 1,
+                "armchair": 1,
+                "coffee_table": 1,
+                "tv_stand": 1,
+                "tv_large": 1,
+                "dining_table_large": 1,
+                "dining_chair": 4,
+                "fridge_freezer": 1,
+                "washing_machine": 1,
+                "box_medium": 30,
+                "box_large": 10,
+                "box_wardrobe": 3
+            }
+        },
+        {
+            "id": "3_plus_bed",
+            "label_en": "3+ Bedroom House",
+            "label_uk": "Будинок 3+ спальні",
+            "icon": "building-2",
+            "estimated_volume_m3": 44.0,
+            "recommended_movers": 3,
+            "recommended_vans": 2,
+            "items": {
+                "bed_king": 1,
+                "bed_double": 2,
+                "mattress_double": 3,
+                "wardrobe_triple": 1,
+                "wardrobe_double": 2,
+                "chest_drawers": 3,
+                "bedside_table": 4,
+                "sofa_corner": 1,
+                "armchair": 2,
+                "coffee_table": 1,
+                "tv_stand": 1,
+                "tv_large": 2,
+                "bookcase": 2,
+                "dining_table_large": 1,
+                "dining_chair": 6,
+                "fridge_freezer": 1,
+                "washing_machine": 1,
+                "dishwasher": 1,
+                "garden_set": 1,
+                "bicycle": 2,
+                "box_medium": 45,
+                "box_large": 15,
+                "box_wardrobe": 5
+            }
+        }
+    ],
+    "categories": [
+        {
+            "category_id": "bedroom",
+            "title_en": "Bedroom",
+            "title_uk": "Спальня",
+            "icon": "bed-double",
+            "items": [
+                {
+                    "id": "bed_single",
+                    "name_en": "Single Bed Frame",
+                    "name_uk": "Односпальне ліжко (каркас)",
+                    "icon": "bed-single",
+                    "volume_m3": 0.85,
+                    "load_time_mins": 10,
+                    "dismantle_mins": 15,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "bed_double",
+                    "name_en": "Double Bed Frame",
+                    "name_uk": "Двоспальне ліжко (каркас)",
+                    "icon": "bed-double",
+                    "volume_m3": 1.35,
+                    "load_time_mins": 15,
+                    "dismantle_mins": 25,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "bed_king",
+                    "name_en": "King / Super King Bed",
+                    "name_uk": "Ліжко King / Super King",
+                    "icon": "bed-double",
+                    "volume_m3": 1.75,
+                    "load_time_mins": 20,
+                    "dismantle_mins": 30,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "mattress_single",
+                    "name_en": "Single Mattress",
+                    "name_uk": "Односпальний матрац",
+                    "icon": "layers",
+                    "volume_m3": 0.45,
+                    "load_time_mins": 5,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "mattress_double",
+                    "name_en": "Double / King Mattress",
+                    "name_uk": "Двоспальний матрац",
+                    "icon": "layers",
+                    "volume_m3": 0.85,
+                    "load_time_mins": 8,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "wardrobe_double",
+                    "name_en": "Double Wardrobe",
+                    "name_uk": "Шафа 2-дверна",
+                    "icon": "door-closed",
+                    "volume_m3": 1.6,
+                    "load_time_mins": 18,
+                    "dismantle_mins": 35,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "wardrobe_triple",
+                    "name_en": "Triple / Sliding Wardrobe",
+                    "name_uk": "Шафа 3-дверна / Купе",
+                    "icon": "columns",
+                    "volume_m3": 2.4,
+                    "load_time_mins": 25,
+                    "dismantle_mins": 50,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "chest_drawers",
+                    "name_en": "Chest of Drawers",
+                    "name_uk": "Комод",
+                    "icon": "archive",
+                    "volume_m3": 0.75,
+                    "load_time_mins": 10,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "bedside_table",
+                    "name_en": "Bedside Table",
+                    "name_uk": "Приліжкова тумба",
+                    "icon": "box",
+                    "volume_m3": 0.25,
+                    "load_time_mins": 4,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "dressing_table",
+                    "name_en": "Dressing Table & Mirror",
+                    "name_uk": "Туалетний столик із дзеркалом",
+                    "icon": "sparkles",
+                    "volume_m3": 0.8,
+                    "load_time_mins": 12,
+                    "dismantle_mins": 15,
+                    "requires_two_movers": true
+                }
+            ]
+        },
+        {
+            "category_id": "living_room",
+            "title_en": "Living Room",
+            "title_uk": "Вітальня",
+            "icon": "sofa",
+            "items": [
+                {
+                    "id": "sofa_2_seater",
+                    "name_en": "2-Seater Sofa",
+                    "name_uk": "Диван 2-місний",
+                    "icon": "sofa",
+                    "volume_m3": 1.5,
+                    "load_time_mins": 15,
+                    "dismantle_mins": 10,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "sofa_3_seater",
+                    "name_en": "3-Seater Sofa",
+                    "name_uk": "Диван 3-місний",
+                    "icon": "sofa",
+                    "volume_m3": 2.1,
+                    "load_time_mins": 18,
+                    "dismantle_mins": 15,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "sofa_corner",
+                    "name_en": "Corner / L-Shape Sofa",
+                    "name_uk": "Кутовий диван",
+                    "icon": "armchair",
+                    "volume_m3": 3.0,
+                    "load_time_mins": 25,
+                    "dismantle_mins": 20,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "armchair",
+                    "name_en": "Armchair",
+                    "name_uk": "Крісло",
+                    "icon": "armchair",
+                    "volume_m3": 0.8,
+                    "load_time_mins": 8,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "coffee_table",
+                    "name_en": "Coffee Table",
+                    "name_uk": "Журнальний столик",
+                    "icon": "square",
+                    "volume_m3": 0.4,
+                    "load_time_mins": 6,
+                    "dismantle_mins": 10,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "tv_stand",
+                    "name_en": "TV Stand / Media Unit",
+                    "name_uk": "Тумба під телевізор",
+                    "icon": "tv",
+                    "volume_m3": 0.65,
+                    "load_time_mins": 8,
+                    "dismantle_mins": 10,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "tv_medium",
+                    "name_en": "TV (up to 50\")",
+                    "name_uk": "Телевізор (до 50\")",
+                    "icon": "tv",
+                    "volume_m3": 0.25,
+                    "load_time_mins": 7,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "tv_large",
+                    "name_en": "Large TV (55\"+)",
+                    "name_uk": "Великий телевізор (55\"+)",
+                    "icon": "tv",
+                    "volume_m3": 0.4,
+                    "load_time_mins": 10,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "bookcase",
+                    "name_en": "Bookcase / Shelving Unit",
+                    "name_uk": "Книжкова шафа / Стелаж",
+                    "icon": "library",
+                    "volume_m3": 0.9,
+                    "load_time_mins": 10,
+                    "dismantle_mins": 15,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "rug_large",
+                    "name_en": "Large Rolled Rug",
+                    "name_uk": "Великий килим",
+                    "icon": "scroll",
+                    "volume_m3": 0.2,
+                    "load_time_mins": 4,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": false
+                }
+            ]
+        },
+        {
+            "category_id": "kitchen_appliances",
+            "title_en": "Kitchen & Appliances",
+            "title_uk": "Кухня та техніка",
+            "icon": "utensils",
+            "items": [
+                {
+                    "id": "dining_table_small",
+                    "name_en": "Dining Table (2–4 seats)",
+                    "name_uk": "Обідній стіл (на 2–4 особи)",
+                    "icon": "table",
+                    "volume_m3": 0.85,
+                    "load_time_mins": 10,
+                    "dismantle_mins": 15,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "dining_table_large",
+                    "name_en": "Dining Table (6+ seats)",
+                    "name_uk": "Великий обідній стіл (6+ осіб)",
+                    "icon": "table",
+                    "volume_m3": 1.4,
+                    "load_time_mins": 15,
+                    "dismantle_mins": 20,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "dining_chair",
+                    "name_en": "Dining Chair",
+                    "name_uk": "Обідній стілець",
+                    "icon": "armchair",
+                    "volume_m3": 0.2,
+                    "load_time_mins": 3,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "fridge_undercounter",
+                    "name_en": "Undercounter Fridge",
+                    "name_uk": "Малий холодильник",
+                    "icon": "refrigerator",
+                    "volume_m3": 0.55,
+                    "load_time_mins": 8,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "fridge_freezer",
+                    "name_en": "Tall Fridge / Freezer",
+                    "name_uk": "Високий холодильник",
+                    "icon": "refrigerator",
+                    "volume_m3": 1.15,
+                    "load_time_mins": 15,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "fridge_american",
+                    "name_en": "American Style Fridge",
+                    "name_uk": "Холодильник Side-by-Side",
+                    "icon": "refrigerator",
+                    "volume_m3": 1.8,
+                    "load_time_mins": 25,
+                    "dismantle_mins": 15,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "washing_machine",
+                    "name_en": "Washing Machine / Dryer",
+                    "name_uk": "Пральна / Сушильна машина",
+                    "icon": "washing-machine",
+                    "volume_m3": 0.65,
+                    "load_time_mins": 12,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "dishwasher",
+                    "name_en": "Dishwasher",
+                    "name_uk": "Посудомийна машина",
+                    "icon": "sparkles",
+                    "volume_m3": 0.6,
+                    "load_time_mins": 10,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "microwave_small_app",
+                    "name_en": "Microwave / Coffee Machine",
+                    "name_uk": "Мікрохвильовка / Кавомашина",
+                    "icon": "microwave",
+                    "volume_m3": 0.15,
+                    "load_time_mins": 3,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": false
+                }
+            ]
+        },
+        {
+            "category_id": "boxes_misc",
+            "title_en": "Boxes, Office & Outdoor",
+            "title_uk": "Коробки, офіс та інше",
+            "icon": "package",
+            "items": [
+                {
+                    "id": "box_small",
+                    "name_en": "Small Box (Books/Heavy)",
+                    "name_uk": "Мала коробка (книги/важке)",
+                    "icon": "box",
+                    "volume_m3": 0.05,
+                    "load_time_mins": 1.5,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "box_medium",
+                    "name_en": "Medium Moving Box",
+                    "name_uk": "Середня коробка",
+                    "icon": "package",
+                    "volume_m3": 0.08,
+                    "load_time_mins": 2,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "box_large",
+                    "name_en": "Large Moving Box",
+                    "name_uk": "Велика коробка (одяг/постіль)",
+                    "icon": "package-plus",
+                    "volume_m3": 0.12,
+                    "load_time_mins": 2.5,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "box_wardrobe",
+                    "name_en": "Wardrobe Box (Hanging)",
+                    "name_uk": "Гардеробна коробка з вішаками",
+                    "icon": "shirt",
+                    "volume_m3": 0.3,
+                    "load_time_mins": 4,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "bag_suitcase",
+                    "name_en": "Suitcase / Heavy Bag",
+                    "name_uk": "Валіза / Велика сумка",
+                    "icon": "briefcase",
+                    "volume_m3": 0.1,
+                    "load_time_mins": 2,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "office_desk",
+                    "name_en": "Office Desk",
+                    "name_uk": "Робочий / Комп'ютерний стіл",
+                    "icon": "monitor",
+                    "volume_m3": 0.8,
+                    "load_time_mins": 10,
+                    "dismantle_mins": 15,
+                    "requires_two_movers": true
+                },
+                {
+                    "id": "office_chair",
+                    "name_en": "Swivel Office Chair",
+                    "name_uk": "Офісне крісло",
+                    "icon": "armchair",
+                    "volume_m3": 0.35,
+                    "load_time_mins": 4,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "mirror_artwork",
+                    "name_en": "Large Mirror / Framed Art",
+                    "name_uk": "Велике дзеркало / Картина",
+                    "icon": "frame",
+                    "volume_m3": 0.15,
+                    "load_time_mins": 6,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "bicycle",
+                    "name_en": "Bicycle / E-Scooter",
+                    "name_uk": "Велосипед / Електросамокат",
+                    "icon": "bike",
+                    "volume_m3": 0.5,
+                    "load_time_mins": 5,
+                    "dismantle_mins": 0,
+                    "requires_two_movers": false
+                },
+                {
+                    "id": "garden_set",
+                    "name_en": "Garden Table & Chairs / BBQ",
+                    "name_uk": "Садові меблі / Гриль BBQ",
+                    "icon": "trees",
+                    "volume_m3": 1.2,
+                    "load_time_mins": 12,
+                    "dismantle_mins": 10,
+                    "requires_two_movers": true
+                }
+            ]
+        }
+    ]
+}

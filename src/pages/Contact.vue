@@ -14,7 +14,7 @@
     </section>
 
     <!-- Section 2: Talk To Us + Quote Form -->
-    <section class="vg-contact-form-sec">
+    <section id="quote" class="vg-contact-form-sec">
       <div class="vg-container vg-contact-grid">
         <div class="vg-contact-left">
           <p class="vg-eyebrow vg-talk-eyebrow">TALK TO US</p>

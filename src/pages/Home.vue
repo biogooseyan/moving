@@ -16,9 +16,9 @@
             from the first message to moving day.
           </p>
           <div class="vg-hero-btns">
-            <router-link to="/contact" class="vg-pill-btn vg-pill-navy vg-hero-btn-primary">
+            <button type="button" class="vg-pill-btn vg-pill-navy vg-hero-btn-primary" @click="calculatorOpen = true">
               Get a free quote →
-            </router-link>
+            </button>
             <a href="https://wa.me/447388863243" target="_blank" rel="noopener" class="vg-pill-btn vg-pill-white vg-hero-btn-call">
               Call us
             </a>
@@ -34,7 +34,24 @@
       </div>
     </section>
 
-    <!-- Section 2: Trust Bar -->
+    <!-- Section 2: Quote CTA -->
+    <section class="vg-quote-cta-sec">
+      <div class="vg-container">
+        <button type="button" class="vg-quote-cta" @click="calculatorOpen = true">
+          <span class="vg-quote-cta-text">
+            <span class="vg-quote-cta-eyebrow">FREE · NO OBLIGATION · 60 SECONDS</span>
+            <span class="vg-quote-cta-title">Get a quote</span>
+          </span>
+          <span class="vg-quote-cta-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+              <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 3: Trust Bar -->
     <section class="vg-trust-bar">
       <div class="vg-trust-grid">
         <div class="vg-trust-item" v-for="stat in stats" :key="stat.title">
@@ -329,6 +346,8 @@
     </section>
 
     <!-- Lightbox Modal -->
+    <QuoteCalculator v-model="calculatorOpen" />
+
     <q-dialog v-model="lightboxOpen">
       <div class="vg-lightbox" @click="closeLightbox">
         <button type="button" class="vg-lightbox-close" aria-label="Close" @click.stop="closeLightbox">✕</button>
@@ -355,6 +374,9 @@
 
 <script setup>
 import { ref } from 'vue'
+import QuoteCalculator from '../components/calculator/QuoteCalculator.vue'
+
+const calculatorOpen = ref(false)
 
 const stats = [
   { title: '4+ years', sub: 'Experience' },
@@ -707,7 +729,89 @@ const nextImage = () => {
   border-radius: 0;
 }
 
-/* 2. Trust Bar */
+/* 2. Quote CTA */
+.vg-quote-cta-sec {
+  background-color: #f8f6f0;
+  padding: 0 0 64px;
+}
+
+.vg-quote-cta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 34px 48px;
+  border: none;
+  border-radius: 28px;
+  background: linear-gradient(120deg, #123f68 0%, #0b2d4b 62%, #8f4a20 100%);
+  color: #f8f6f0;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 18px 40px rgba(11, 45, 75, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.vg-quote-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 88% 20%, rgba(246, 201, 68, 0.28), transparent 55%);
+  pointer-events: none;
+}
+
+.vg-quote-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 26px 52px rgba(11, 45, 75, 0.3);
+}
+
+.vg-quote-cta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.vg-quote-cta-eyebrow {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #f6c944;
+}
+
+.vg-quote-cta-title {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: clamp(34px, 5vw, 62px);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.vg-quote-cta-icon {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #f6c944;
+  color: #123f68;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.vg-quote-cta:hover .vg-quote-cta-icon {
+  transform: translateX(4px);
+}
+
+/* 3. Trust Bar */
 .vg-trust-bar {
   background-color: #123f68;
   min-height: 121px;
@@ -1354,6 +1458,18 @@ const nextImage = () => {
 @media (max-width: 640px) {
   .vg-hero {
     padding: 40px 0 56px;
+  }
+  .vg-quote-cta-sec {
+    padding: 0 0 44px;
+  }
+  .vg-quote-cta {
+    padding: 24px 22px;
+    border-radius: 22px;
+    gap: 14px;
+  }
+  .vg-quote-cta-icon {
+    width: 56px;
+    height: 56px;
   }
   .vg-trust-grid,
   .vg-services-grid,
