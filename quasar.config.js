@@ -2,7 +2,11 @@ module.exports = function (/* ctx */) {
   return {
     css: ['app.scss'],
     extras: ['roboto-font', 'material-icons'],
-    build: { target: { browser: ['es2019'], node: 'node18' }, vueRouterMode: 'history' },
+    build: {
+      vueRouterMode: 'hash',
+      publicPath: '/moving/',
+      target: { browser: ['es2019'], node: 'node18' }, vueRouterMode: 'history'
+    },
     devServer: { open: true },
     framework: { config: {}, plugins: [] },
     animations: 'all',
