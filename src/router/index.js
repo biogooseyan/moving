@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import MainLayout from 'layouts/MainLayout.vue'
 
 const routes = [
@@ -33,7 +33,7 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHashHistory(process.env.VUE_ROUTER_BASE),
   routes,
   scrollBehavior(to) {
     if (to.hash) return { el: to.hash, top: 96 }

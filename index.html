@@ -7,6 +7,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    // GitHub Pages SPA fallback: restore the real route from ?redirect=…
+    // placed there by 404.html, before the router boots.
+    (function () {
+      var q = window.location.search.match(/[?&]redirect=([^&]+)/)
+      if (q) {
+        var target = decodeURIComponent(q[1])
+        window.location.replace(window.location.origin + target)
+      }
+    })()
+  </script>
 </head>
 <body>
   <!-- quasar:entry-point -->
