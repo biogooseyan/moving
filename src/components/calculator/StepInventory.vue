@@ -2,7 +2,7 @@
   <div class="calc-step">
     <header class="calc-step-head">
       <h2 class="calc-step-title">What are you taking with you?</h2>
-      <p class="calc-step-sub">Pick a home size for a quick estimate, then fine-tune anything that's different.</p>
+      <p class="calc-step-sub">For the most accurate estimate and best-value quote, add the items you’re moving in each room. The more detail you provide, the more precisely we can estimate the volume and time needed.</p>
     </header>
 
     <div class="calc-preset-grid">
@@ -12,16 +12,15 @@
           <CalcIcon :name="preset.icon" :size="24" />
         </span>
         <span class="calc-preset-label">{{ preset.label_en }}</span>
-        <span class="calc-preset-meta">~{{ preset.estimated_volume_m3 }} m³ · {{ preset.recommended_movers }}
-          movers</span>
+        <span class="calc-preset-meta">~{{ preset.estimated_volume_m3 }} m³ ({{ m3ToCuFt(preset.estimated_volume_m3) }} cu ft)</span>
       </button>
     </div>
 
     <div class="calc-inventory-head">
       <span class="calc-inventory-title">Detailed inventory</span>
-      <span class="calc-inventory-volume">{{ volume }} m³ selected</span>
+      <span class="calc-inventory-volume">{{ volume }} m³ ({{ m3ToCuFt(volume) }} cu ft) selected</span>
     </div>
-    <p v-if="!hasItems" class="calc-inventory-hint">
+    <p v-if="!hasItems && !modelValue.preset" class="calc-inventory-hint">
       <CalcIcon name="chevron-down" :size="14" />
       Open a room below and add what you're moving
     </p>
@@ -46,7 +45,7 @@
             </span>
             <span class="calc-item-info">
               <span class="calc-item-name">{{ item.name_en }}</span>
-              <span class="calc-item-meta">{{ item.volume_m3 }} m³</span>
+              <span class="calc-item-meta">{{ item.volume_m3 }} m³ ({{ m3ToCuFt(item.volume_m3) }} cu ft)</span>
             </span>
             <span class="calc-qty">
               <button type="button" class="calc-qty-btn" :disabled="!(modelValue.items[item.id] > 0)"
@@ -72,7 +71,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import CalcIcon from './QIcon.vue'
-import { inventoryConfig, itemById } from '../../utils/quoteCalculator.js'
+import { inventoryConfig, itemById, m3ToCuFt } from '../../utils/quoteCalculator.js'
 
 const props = defineProps({
   modelValue: { type: Object, required: true }

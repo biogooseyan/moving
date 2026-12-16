@@ -84,7 +84,7 @@
                   <CalcIcon name="crew" :size="14" /> {{ crewLabel(result) }}
                 </span>
                 <span class="calc-live-chip">
-                  <CalcIcon name="layers" :size="14" /> {{ result.volumeM3 }} m³
+                  <CalcIcon name="layers" :size="14" /> {{ result.volumeM3 }} m³ ({{ result.volumeCuFt }} cu ft)
                 </span>
                 <span v-if="currentStep.key === 'summary'" class="calc-live-chip">
                   <CalcIcon name="clock" :size="14" /> {{ result.estHours }}h
@@ -122,7 +122,7 @@ import StepRoute from './StepRoute.vue'
 import StepInventory from './StepInventory.vue'
 import StepExtras from './StepExtras.vue'
 import StepSummary from './StepSummary.vue'
-import { calculateQuote, getQuickPreset, formatMoney, crewLabel } from '../../utils/quoteCalculator.js'
+import { calculateQuote, formatMoney, crewLabel } from '../../utils/quoteCalculator.js'
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false }
@@ -150,14 +150,8 @@ const state = reactive({
   route: {
     from: '',
     fromFloor: 'ground',
-    fromLift: false,
-    fromParking: 'close',
     to: '',
-    toFloor: 'ground',
-    toLift: false,
-    toParking: 'close',
-    extraStops: 0,
-    euDestination: false
+    toFloor: 'ground'
   },
   inventory: {
     preset: null,
@@ -165,12 +159,11 @@ const state = reactive({
   },
   extras: {
     moveDate: '',
+    moveTime: '',
     flexibleDate: false,
     packing: 'none',
     materials: false,
-    assemblyUnits: 0,
-    storage: false,
-    travelInVan: false
+    assemblyRequired: false
   },
   payment: 'hourly'
 })
@@ -190,10 +183,7 @@ const stepKey = ref('service')
 const routeAttempted = ref(false)
 const scrollEl = ref(null)
 
-// Packing-only jobs skip route/vehicle steps (see calculator.md step 1).
-const activeSteps = computed(() =>
-  state.service === 'packing' ? steps.filter((s) => s.key !== 'route') : steps
-)
+const activeSteps = computed(() => steps)
 
 const currentStepIndex = computed(() => {
   const idx = activeSteps.value.findIndex((s) => s.key === stepKey.value)
@@ -216,7 +206,7 @@ const inventoryModel = computed(() => ({
 
 const errors = computed(() => {
   const list = {}
-  if (routeAttempted.value && state.service && state.service !== 'packing') {
+  if (routeAttempted.value && state.service) {
     if (!state.route.from.trim()) list.from = 'Please add a starting postcode or city'
     if (!state.route.to.trim()) list.to = 'Please add a destination postcode or city'
   }
@@ -227,6 +217,7 @@ const whatsappLink = computed(() => {
   const text = [
     `Hi VAN GOgh, I'd like to book my move.`,
     `${state.route.from || 'From'} → ${state.route.to || 'To'}`,
+    `Move date: ${state.extras.moveDate || 'Flexible'}${state.extras.moveTime ? ` (${state.extras.moveTime})` : ''}`,
     `Estimate: ${formatMoney(result.value.low)}–${formatMoney(result.value.high)}`,
     `Crew: ${crewLabel(result.value)}`
   ].join('\n')
@@ -240,24 +231,18 @@ const scrollToTop = async () => {
 
 const setService = (service) => {
   state.service = service
-  if (service !== 'long_distance') state.route.euDestination = false
-  // Route answers only matter when the route step is part of this flow.
-  if (service === 'packing') routeAttempted.value = false
-  // Keep step index sane when route is removed.
-  if (!activeSteps.value.some((s) => s.key === stepKey.value)) stepKey.value = 'inventory'
 }
 
 const updateRoute = (field, value) => {
   state.route[field] = value
-  if (field === 'fromFloor' || field === 'toFloor') {
-    const side = field.startsWith('from') ? 'fromLift' : 'toLift'
-    if (value === 'ground') state.route[side] = false
-  }
 }
 
 const updateExtra = (field, value) => {
   state.extras[field] = value
-  if (field === 'flexibleDate' && value) state.extras.moveDate = ''
+  if (field === 'flexibleDate' && value) {
+    state.extras.moveDate = ''
+    state.extras.moveTime = ''
+  }
 }
 
 const updatePayment = (field, value) => {
@@ -281,14 +266,8 @@ const clearItems = () => {
 }
 
 const selectPreset = (id) => {
-  if (state.inventory.preset === id) {
-    clearItems()
-    return
-  }
-  const preset = getQuickPreset(id)
-  if (!preset) return
-  state.inventory.preset = id
-  state.inventory.items = { ...preset.items }
+  state.inventory.preset = state.inventory.preset === id ? null : id
+  state.inventory.items = {}
 }
 
 const validateRoute = () => {
@@ -303,7 +282,9 @@ const canProceed = computed(() => {
   if (key === 'route') {
     return Boolean(state.route.from.trim() && state.route.to.trim())
   }
-  if (key === 'inventory') return Object.keys(state.inventory.items).length > 0
+  if (key === 'inventory') {
+    return Boolean(state.inventory.preset) || Object.keys(state.inventory.items).length > 0
+  }
   return true
 })
 
@@ -315,7 +296,7 @@ const missingHint = computed(() => {
     if (!state.route.from.trim()) return 'Add the postcode or city you are moving from'
     if (!state.route.to.trim()) return 'Add the postcode or city you are moving to'
   }
-  if (key === 'inventory' && !Object.keys(state.inventory.items).length) {
+  if (key === 'inventory' && !state.inventory.preset && !Object.keys(state.inventory.items).length) {
     return 'Pick a home size or add at least one item'
   }
   return ''

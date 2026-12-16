@@ -24,7 +24,7 @@
 
     <p class="calc-note">
       <CalcIcon name="info" :size="16" />
-      <span>Pick one to continue. Packing-only jobs skip the route and vehicle steps.</span>
+      <span>Choose a move type to get started. Packing can be added as part of your move.</span>
     </p>
   </div>
 </template>
@@ -51,12 +51,6 @@ const services = [
     icon: 'truck',
     title: 'Man & Van / Small Moves',
     desc: 'Single items, student moves, collections and deliveries with a flexible team.'
-  },
-  {
-    id: 'packing',
-    icon: 'packing',
-    title: 'Packing Services',
-    desc: 'Full-home or fragile-only packing, with or without transport.'
   },
   {
     id: 'long_distance',
@@ -98,17 +92,19 @@ const services = [
 
 .calc-service-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .calc-service-card {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: 16px;
   text-align: left;
-  padding: 18px;
+  padding: 22px 20px;
+  min-height: 200px;
   border-radius: 18px;
   border: 1.5px solid rgba(18, 63, 104, 0.16);
   background: #ffffff;
@@ -120,25 +116,27 @@ const services = [
 
 .calc-service-card:hover {
   border-color: rgba(18, 63, 104, 0.4);
-  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(18, 63, 104, 0.1);
+  transform: translateY(-2px);
 }
 
 .calc-service-card.selected {
   border-color: #123f68;
   background: #fdf6df;
-  box-shadow: 0 8px 22px rgba(18, 63, 104, 0.12);
+  box-shadow: 0 10px 26px rgba(18, 63, 104, 0.14);
 }
 
 .calc-service-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
   background: #fff5c9;
   color: #123f68;
   flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .calc-service-card.selected .calc-service-icon {
@@ -149,12 +147,12 @@ const services = [
 .calc-service-body {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-right: 18px;
+  gap: 6px;
+  padding-right: 0;
 }
 
 .calc-service-title {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 800;
   line-height: 1.25;
   color: #0b2d4b;
@@ -169,8 +167,8 @@ const services = [
 
 .calc-service-check {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: 18px;
+  right: 18px;
   width: 22px;
   height: 22px;
   border-radius: 50%;
@@ -198,9 +196,26 @@ const services = [
   margin: 0;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .calc-service-grid {
     grid-template-columns: 1fr;
+  }
+
+  .calc-service-card {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .calc-service-body {
+    padding-right: 20px;
+  }
+
+  .calc-service-check {
+    top: 14px;
+    right: 14px;
   }
 }
 </style>

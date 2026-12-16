@@ -12,15 +12,18 @@ export const flooringOptions = [
   { value: 'ground', label: 'Ground Floor' },
   { value: '1', label: '1st Floor' },
   { value: '2', label: '2nd Floor' },
-  { value: '3', label: '3rd Floor' },
-  { value: '4+', label: '4th Floor or above' }
+  { value: '3plus', label: '3rd Floor or above' }
 ]
 
-export const parkingOptions = [
-  { value: 'close', label: 'Direct Outside', multiplier: 1, note: '< 15m' },
-  { value: 'near', label: 'Near', multiplier: 1.15, note: '15–40m' },
-  { value: 'far', label: 'Far', multiplier: 1.3, note: '> 40m' }
-]
+export const floorExtraFee = (floor) => {
+  if (floor === '1') return 10
+  if (floor === '2') return 20
+  return 0
+}
+
+export const floorExtraMins = (floor) => (floor === '3plus' ? 30 : 0)
+
+export const m3ToCuFt = (m3) => Math.round((Number(m3) || 0) * 35.3147) 
 
 /* Approximate one-way distance (miles) between common UK hubs,
    used until a Distance Matrix API key is configured. */
@@ -152,8 +155,7 @@ const haversineMiles = (a, b) => {
  * Approximate road distance. Replace with Google Distance Matrix when
  * API credentials are provided (see plan section 2 / A).
  */
-export const estimateDistanceMiles = (fromPostcode, toPostcode, euDestination = false) => {
-  if (euDestination) return 420
+export const estimateDistanceMiles = (fromPostcode, toPostcode) => {
   if (!fromPostcode || !toPostcode) return 0
   const fromHub = hubForPostcode(fromPostcode)
   const toHub = hubForPostcode(toPostcode)
@@ -162,11 +164,7 @@ export const estimateDistanceMiles = (fromPostcode, toPostcode, euDestination = 
   return Math.round(straight * 1.25)
 }
 
-export const floorMultiplier = (floor, hasLift) => {
-  if (floor === 'ground' || !floor) return 1
-  const levels = floor === '4+' ? 4 : Number(floor)
-  return hasLift ? 1 + 0.04 * levels : 1 + 0.12 * levels
-}
+
 
 export const getItemsVolume = (items) =>
   Object.entries(items || {}).reduce(
@@ -184,8 +182,7 @@ export const getItemsLoadMins = (items) =>
 export const getQuickPreset = (id) => inventoryConfig.quick_presets.find((p) => p.id === id)
 
 /**
- * Core estimator. Implements the formula from calculator.md section 3,
- * with the extra stops / storage / travel-in-van options from step 4.
+ * Core estimator for the quote calculator and its remaining service options.
  */
 export const calculateQuote = (state) => {
   const pricing = inventoryConfig.pricing
@@ -201,17 +198,11 @@ export const calculateQuote = (state) => {
   const isPackingOnly = state.service === 'packing'
   const distanceMiles = isPackingOnly
     ? 0
-    : estimateDistanceMiles(route.from, route.to, route.euDestination)
+    : estimateDistanceMiles(route.from, route.to)
 
-  const fromMultiplier =
-    floorMultiplier(route.fromFloor, route.fromLift) *
-    (parkingOptions.find((p) => p.value === route.fromParking)?.multiplier || 1)
-  const toMultiplier =
-    floorMultiplier(route.toFloor, route.toLift) *
-    (parkingOptions.find((p) => p.value === route.toParking)?.multiplier || 1)
-
-  const extraStops = Math.max(0, Number(route.extraStops) || 0)
-  const assemblyUnits = Math.max(0, Number(extras.assemblyUnits) || 0)
+  const floorFee = floorExtraFee(route.fromFloor) + floorExtraFee(route.toFloor)
+  const floorMins = floorExtraMins(route.fromFloor) + floorExtraMins(route.toFloor)
+  const assemblyUnits = extras.assemblyRequired ? 1 : 0
 
   // Crew and vehicle recommendation. A quick preset carries its own
   // estimated volume, so trust it until the user edits the items.
@@ -233,16 +224,17 @@ export const calculateQuote = (state) => {
 
   // Base work from the inventory, split into loading and unloading.
   // load_time_mins is the total effort, so it is shared across the crew.
-  const loadHours = (loadMins / 60) * fromMultiplier
-  const unloadHours = (loadMins / 60) * 0.55 * toMultiplier
+  const loadHours = loadMins / 60
+  const unloadHours = (loadMins / 60) * 0.55
   const driveHours = isPackingOnly ? 0 : distanceMiles / 30 + 0.5
-  // EU runs add ferry/customs time on top of the drive.
-  const euHours = route.euDestination ? 2 : 0
   const onSiteHours =
     (loadHours + unloadHours) / Math.max(1, movers) +
-    extraStops * 0.75 +
+    floorMins / 60 +
     assemblyUnits * 0.3
-  const estHours = Math.max(1.5, onSiteHours + driveHours + euHours)
+  const estHours = Math.max(1.5, onSiteHours + driveHours)
+  // Assembly/reassembly is included free: it affects the time estimate, but
+  // does not increase the chargeable labour duration.
+  const chargeableHours = Math.max(1.5, estHours - assemblyUnits * 0.3)
 
   // Hourly rate for the crew
   const baseHourly =
@@ -251,19 +243,19 @@ export const calculateQuote = (state) => {
       : pricing.base_hourly_2_movers + (movers - 2) * pricing.extra_mover_rate
   const minHours =
     movers <= 1 ? pricing.min_hours_1_mover : pricing.min_hours_2_movers
-  const labourHours = Math.max(minHours, estHours)
+  const labourHours = Math.max(minHours, chargeableHours)
   const labour = labourHours * baseHourly
   const extraVan = (vans - 1) * pricing.extra_van_rate * labourHours
 
   // With no inventory there is nothing to price yet. Report it rather than
   // showing the minimum labour charge, which reads as a real quote.
-  const hasItems = volumeM3 > 0
+  const hasItems = effectiveVolume > 0
 
   // Distance: first 10 miles free for London moves
-  const freeMiles = isInLondon(route.from) && !route.euDestination ? pricing.distance_free_miles : 0
+  const freeMiles = isInLondon(route.from) ? pricing.distance_free_miles : 0
   const chargeableMiles = isPackingOnly ? 0 : Math.max(0, distanceMiles - freeMiles)
   const distanceFee = Math.round(chargeableMiles * pricing.distance_rate_uk)
-  const euCustoms = route.euDestination ? pricing.eu_customs_base : 0
+  const euCustoms = 0
 
   // Packing options
   let packingFee = 0
@@ -277,13 +269,12 @@ export const calculateQuote = (state) => {
       )
       : 0
 
-  // Small on-site services
-  const travelFee = extras.travelInVan ? pricing.travel_in_van_flat : 0
-  const storageFee = extras.storage ? pricing.storage_flat * (Number(extras.storageDays) || 1) : 0
-  const stopsTotal = extraStops * pricing.extra_stop_flat
+  const travelFee = 0
+  const storageFee = 0
+  const stopsTotal = 0
 
-  const subtotal = labour + extraVan + distanceFee + euCustoms + packingFee + materialsFee + stopsTotal
-  const total = hasItems ? subtotal + travelFee + storageFee : 0
+  const subtotal = labour + extraVan + distanceFee + euCustoms + packingFee + materialsFee + floorFee
+  const total = hasItems ? subtotal : 0
 
   // Fixed price covers uncertainty; hourly estimate is narrower.
   const spread = isPackingOnly ? 0.05 : distanceMiles > 60 ? 0.12 : 0.08
@@ -297,8 +288,10 @@ export const calculateQuote = (state) => {
   return {
     hasItems,
     volumeM3: Math.round(effectiveVolume * 10) / 10,
+    volumeCuFt: m3ToCuFt(effectiveVolume),
     loadMins: Math.round(loadMins),
-    estHours: Math.round(estHours * 10) / 10,
+    floorFee,
+    estHours: estHours % 1 === 0 ? estHours : Math.round(estHours * 2) / 2,
     distanceMiles,
     movers,
     vans,

@@ -6,25 +6,43 @@
     </header>
 
     <div class="calc-block">
-      <div class="calc-block-head">
+      <div class="calc-date-heading">
         <span class="calc-block-title"><CalcIcon name="calendar" :size="18" /> Moving date</span>
-        <label class="calc-check">
+        <label class="calc-check calc-flexible-check">
           <input
             type="checkbox"
             :checked="modelValue.flexibleDate"
             @change="$emit('update', 'flexibleDate', $event.target.checked)"
           >
           <span class="calc-check-box"><CalcIcon name="check" :size="14" /></span>
-          <span class="calc-check-label">Date not fixed yet</span>
+          <span class="calc-check-label">My date is flexible</span>
         </label>
       </div>
-      <input
-        type="date"
-        class="calc-input"
-        :value="modelValue.moveDate"
-        :disabled="modelValue.flexibleDate"
-        @input="$emit('update', 'moveDate', $event.target.value)"
-      >
+      <div class="calc-date-details">
+        <input
+          type="date"
+          class="calc-input"
+          :value="modelValue.moveDate"
+          :disabled="modelValue.flexibleDate"
+          @input="$emit('update', 'moveDate', $event.target.value)"
+        >
+        <fieldset class="calc-time-choice" :disabled="modelValue.flexibleDate">
+          <legend class="calc-label">Preferred time</legend>
+          <div class="calc-time-options">
+            <button
+              v-for="option in timeOptions"
+              :key="option.value"
+              type="button"
+              class="calc-time-option"
+              :class="{ selected: modelValue.moveTime === option.value }"
+              :disabled="modelValue.flexibleDate"
+              @click="$emit('update', 'moveTime', option.value)"
+            >
+              <span>{{ option.title }}</span>
+            </button>
+          </div>
+        </fieldset>
+      </div>
     </div>
 
     <div class="calc-block">
@@ -57,40 +75,20 @@
     <div class="calc-block">
       <div class="calc-block-head">
         <span class="calc-block-title"><CalcIcon name="archive" :size="18" /> Dismantling &amp; reassembly</span>
-        <div class="calc-stepper-row">
-          <button type="button" class="calc-step-btn" @click="changeAssembly(-1)">
-            <CalcIcon name="minus" :size="16" />
-          </button>
-          <span class="calc-stepper-value">{{ modelValue.assemblyUnits }}</span>
-          <button type="button" class="calc-step-btn" @click="changeAssembly(1)">
-            <CalcIcon name="plus" :size="16" />
-          </button>
-        </div>
       </div>
+      <label class="calc-check">
+        <input
+          type="checkbox"
+          :checked="modelValue.assemblyRequired"
+          @change="$emit('update', 'assemblyRequired', $event.target.checked)"
+        >
+        <span class="calc-check-box"><CalcIcon name="check" :size="14" /></span>
+        <span class="calc-check-label">Yes, furniture needs dismantling or reassembly</span>
+      </label>
       <p class="calc-hint">Beds, wardrobes and tables that need taking apart.</p>
     </div>
 
-    <div class="calc-block calc-block-toggles">
-      <label class="calc-check">
-        <input
-          type="checkbox"
-          :checked="modelValue.storage"
-          @change="$emit('update', 'storage', $event.target.checked)"
-        >
-        <span class="calc-check-box"><CalcIcon name="check" :size="14" /></span>
-        <span class="calc-check-label"><CalcIcon name="storage" :size="16" /> Storage between homes</span>
-      </label>
 
-      <label class="calc-check">
-        <input
-          type="checkbox"
-          :checked="modelValue.travelInVan"
-          @change="$emit('update', 'travelInVan', $event.target.checked)"
-        >
-        <span class="calc-check-box"><CalcIcon name="check" :size="14" /></span>
-        <span class="calc-check-label"><CalcIcon name="seat" :size="16" /> Travel in the van with the crew</span>
-      </label>
-    </div>
   </div>
 </template>
 
@@ -108,9 +106,10 @@ const packingOptions = [
   { value: 'full', title: 'Full packing', desc: 'Our team packs your whole home' }
 ]
 
-const changeAssembly = (delta) => {
-  emit('update', 'assemblyUnits', Math.max(0, props.modelValue.assemblyUnits + delta))
-}
+const timeOptions = [
+  { value: 'morning', title: 'Morning' },
+  { value: 'afternoon', title: 'Afternoon' }
+]
 </script>
 
 <style scoped>
@@ -152,6 +151,78 @@ const changeAssembly = (delta) => {
   font-size: 15px;
   font-weight: 800;
   color: #0b2d4b;
+}
+
+.calc-date-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.calc-date-details {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.calc-date-details .calc-input {
+  flex: 0 0 260px;
+}
+
+.calc-time-choice {
+  flex: 0 1 260px;
+  width: 100%;
+  max-width: 260px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.calc-time-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.calc-time-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 12px;
+  border: 1.5px solid rgba(18, 63, 104, 0.18);
+  border-radius: 12px;
+  background: #f8f6f0;
+  color: #0b2d4b;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.calc-time-option small {
+  display: none;
+}
+
+.calc-time-option.selected {
+  border-color: #123f68;
+  background: #123f68;
+  color: #ffffff;
+}
+
+.calc-time-option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.calc-time-choice:disabled {
+  opacity: 0.5;
 }
 
 .calc-input {
@@ -208,6 +279,7 @@ const changeAssembly = (delta) => {
 }
 
 .calc-check-inline { padding-top: 2px; }
+.calc-flexible-check { padding: 8px 12px; border-radius: 10px; background: #f8f6f0; }
 .calc-check input { position: absolute; opacity: 0; pointer-events: none; }
 
 .calc-check-box {
@@ -254,5 +326,9 @@ const changeAssembly = (delta) => {
 @media (max-width: 640px) {
   .calc-pack-grid { grid-template-columns: 1fr; }
   .calc-input { max-width: none; }
+  .calc-date-details { flex-direction: column; align-items: stretch; gap: 14px; }
+  .calc-date-details .calc-input { flex: none; max-width: none; }
+  .calc-time-choice { flex: none; max-width: none; }
+  .calc-time-options { grid-template-columns: 1fr 1fr; }
 }
 </style>

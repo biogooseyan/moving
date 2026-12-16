@@ -22,13 +22,7 @@
             <span class="calc-route-label">To</span>
             <span class="calc-route-value">{{ state.route.to || 'Not provided' }}</span>
           </div>
-          <div v-if="!isPacking" class="calc-route-point">
-            <span class="calc-route-dot dist">
-              <CalcIcon name="route" :size="14" />
-            </span>
-            <span class="calc-route-label">Distance</span>
-            <span class="calc-route-value">{{ result.distanceMiles }} miles</span>
-          </div>
+
         </div>
 
         <div class="calc-included">
@@ -124,7 +118,6 @@ const props = defineProps({
 const emit = defineEmits(['update', 'update-contact', 'submit'])
 
 const isPacking = computed(() => props.state.service === 'packing')
-
 const hourlyLabel = `From ${formatMoney(inventoryConfig.pricing.hourly_rate_label)}/hr`
 const fixedLabel = formatMoney(props.result.fixedPrice)
 

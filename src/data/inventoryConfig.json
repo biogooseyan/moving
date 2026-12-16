@@ -76,7 +76,7 @@
             "label_en": "2-Bedroom House / Flat",
             "label_uk": "2-кімнатний будинок / квартира",
             "icon": "home",
-            "estimated_volume_m3": 28.0,
+            "estimated_volume_m3": 20.0,
             "recommended_movers": 2,
             "recommended_vans": 2,
             "items": {
@@ -104,7 +104,7 @@
             "label_en": "3+ Bedroom House",
             "label_uk": "Будинок 3+ спальні",
             "icon": "building-2",
-            "estimated_volume_m3": 44.0,
+            "estimated_volume_m3": 35.0,
             "recommended_movers": 3,
             "recommended_vans": 2,
             "items": {

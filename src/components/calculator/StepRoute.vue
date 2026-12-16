@@ -2,7 +2,7 @@
   <div class="calc-step">
     <header class="calc-step-head">
       <h2 class="calc-step-title">Where are we moving from and to?</h2>
-      <p class="calc-step-sub">Access matters as much as distance — tell us about floors, lifts and parking.</p>
+      <p class="calc-step-sub">Tell us where you're moving from and to, and which floors the team will need to access.</p>
     </header>
 
     <div class="calc-route-grid">
@@ -34,69 +34,21 @@
           </div>
         </div>
 
-        <div class="calc-row">
-          <div class="calc-field">
-            <span class="calc-label">Lift available</span>
-            <div class="calc-toggle" :class="{ disabled: modelValue[side.key + 'Floor'] === 'ground' }">
-              <button type="button" class="calc-toggle-btn" :class="{ active: !modelValue[side.key + 'Lift'] }"
-                :disabled="modelValue[side.key + 'Floor'] === 'ground'"
-                @click="update(side.key + 'Lift', false)">No</button>
-              <button type="button" class="calc-toggle-btn" :class="{ active: modelValue[side.key + 'Lift'] }"
-                :disabled="modelValue[side.key + 'Floor'] === 'ground'"
-                @click="update(side.key + 'Lift', true)">Yes</button>
-            </div>
-          </div>
 
-          <label class="calc-field">
-            <span class="calc-label">Distance to parking</span>
-            <select :value="modelValue[side.key + 'Parking']" class="calc-input calc-select"
-              @change="update(side.key + 'Parking', $event.target.value)">
-              <option v-for="p in parkingOptions" :key="p.value" :value="p.value">
-                {{ p.label }} ({{ p.note }})
-              </option>
-            </select>
-          </label>
-        </div>
       </fieldset>
     </div>
 
-    <div class="calc-extras-route">
-      <div class="calc-field">
-        <span class="calc-label">Extra stops</span>
-        <div class="calc-stepper-row">
-          <button type="button" class="calc-step-btn"
-            @click="update('extraStops', Math.max(0, modelValue.extraStops - 1))">
-            <CalcIcon name="minus" :size="16" />
-          </button>
-          <span class="calc-stepper-value">{{ modelValue.extraStops }}</span>
-          <button type="button" class="calc-step-btn" @click="update('extraStops', modelValue.extraStops + 1)">
-            <CalcIcon name="plus" :size="16" />
-          </button>
-          <span class="calc-hint">e.g. a Self-Storage collection</span>
-        </div>
-      </div>
 
-      <label class="calc-check" :class="{ disabled: !isLongDistance }">
-        <input type="checkbox" :checked="modelValue.euDestination" :disabled="!isLongDistance"
-          @change="update('euDestination', $event.target.checked)">
-        <span class="calc-check-box">
-          <CalcIcon name="check" :size="14" />
-        </span>
-        <span class="calc-check-label">EU Destination</span>
-      </label>
-    </div>
   </div>
 </template>
 
 <script setup>
 import CalcIcon from './QIcon.vue'
-import { computed } from 'vue'
-import { flooringOptions, parkingOptions } from '../../utils/quoteCalculator.js'
+import { flooringOptions } from '../../utils/quoteCalculator.js'
 
-const props = defineProps({
+defineProps({
   modelValue: { type: Object, required: true },
-  errors: { type: Object, default: () => ({}) },
-  service: { type: String, default: 'house' }
+  errors: { type: Object, default: () => ({}) }
 })
 const emit = defineEmits(['update'])
 
@@ -104,8 +56,6 @@ const sides = [
   { key: 'from', title: 'Moving From', placeholder: 'e.g. N16 7BL' },
   { key: 'to', title: 'Moving To', placeholder: 'e.g. M1 2AB' }
 ]
-
-const isLongDistance = computed(() => props.service === 'long_distance')
 
 const update = (field, value) => emit('update', field, value)
 </script>
